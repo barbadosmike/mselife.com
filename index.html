@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSE:Life — Life-Science & Public-Health Advisory</title>
+<meta name="description" content="Scientific advisory drawing on decades of research experience and a global collaborator network — for organizations where scientific credibility is not…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MSE:Life">
+<meta property="og:title" content="MSE:Life — Life-Science & Public-Health Advisory">
+<meta property="og:description" content="Scientific advisory drawing on decades of research experience and a global collaborator network — for organizations where scientific credibility is not…">
+<link rel="canonical" href="https://mselife.com/">
+<meta property="og:url" content="https://mselife.com/">
+<link rel="preload" as="font" type="font/woff2" href="fonts/source-serif-4-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/source-serif-4-regular.woff2" crossorigin>
+<style>
+@font-face { font-family:'Source Serif 4'; font-weight:400; font-display:swap; src:url('fonts/source-serif-4-regular.woff2') format('woff2'); }
+@font-face { font-family:'Source Serif 4'; font-weight:600; font-display:swap; src:url('fonts/source-serif-4-600.woff2') format('woff2'); }
+@font-face { font-family:'Source Serif 4'; font-weight:700; font-display:swap; src:url('fonts/source-serif-4-700.woff2') format('woff2'); }
+@font-face { font-family:'Sono'; font-weight:200 800; font-display:swap; src:url('fonts/sono-regular-variable.woff2') format('woff2-variations'); }
+
+:root {
+  --bg:#F6F7F2; --ink:#40505F; --mid:#2D5F73; --accent:#5A2E8A;
+  --gold:#BE9B3A; --silver:#BFC1BD; --platinum:#E8E6E1;
+  --wash: color-mix(in srgb, #E8E6E1 38%, #F6F7F2);
+  --card: color-mix(in srgb, #ffffff 62%, #F6F7F2);
+  /* 45/55 gold/ink mix: keeps the small step numerals ≥4.5:1 on card in every scheme
+     (audit 2026-07-23 — the 55/45 mix failed WCAG AA on Sustainable Mission at 4.23). */
+  --gold-ink: color-mix(in srgb, #BE9B3A 45%, #40505F);
+  /* Near-black text for the gold CTA button: scheme inks vary in lightness and
+     Sustainable Mission's ink on its gold hit 3.14:1 (audit fail). */
+  --on-gold: color-mix(in srgb, #40505F 45%, #000);
+  /* Component-boundary border ≥3:1 vs bg (WCAG 1.4.11; Review Bench pilot precedent —
+     raw scheme silver measured 1.47–1.68:1 across the five schemes). */
+  --btn-border: color-mix(in srgb, #BFC1BD 35%, #40505F);
+}
+/* MSE five-site chassis — shared stylesheet.
+   Structure adapted from nexusai-1.0.0 (MIT, Bestwpware via ThemeWagon; KB–38).
+   Restyled to the KB–18 brand contract: Approved Scheme tokens per site
+   (injected as :root vars by build-sites.mjs), Source Serif 4 display over the
+   Peridot fallback stack, Sono for small technical text, one accent per screen,
+   1px borders, 8px radius/rhythm, no gradients, no neon.
+   FA webfonts stripped (KB–38 rule): icons are inline SVG. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; line-height: 1.15; }
+.mono { font-family: "Sono", SFMono-Regular, Consolas, Menlo, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; }
+.kicker { font-family: "Sono", monospace; font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.stitle { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; margin-bottom: 12px; }
+.sdesc { color: var(--mid); max-width: 62ch; margin-bottom: 40px; }
+
+/* Skip link (visually hidden until focused) */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent);
+  color: var(--bg); padding: 12px 20px; border-radius: 0 0 8px 0; font-weight: 600; }
+.skip:focus { left: 0; }
+
+/* Header / nav */
+header.site {
+  position: sticky; top: 0; z-index: 50; background: var(--bg);
+  border-bottom: 1px solid var(--platinum);
+}
+header.site .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.15rem;
+  color: var(--ink); }
+.brand b { color: var(--accent); }
+nav.main { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+nav.main a { color: var(--ink); font-size: 15px; }
+nav.main a.cta { background: var(--accent); color: var(--bg); padding: 9px 18px;
+  border-radius: 8px; font-weight: 600; }
+nav.main a.cta:hover { text-decoration: none; opacity: .92; }
+#navtoggle { display: none; margin-left: auto; background: none; border: 1px solid var(--platinum);
+  border-radius: 8px; padding: 8px 10px; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+@media (max-width: 780px) {
+  #navtoggle { display: block; }
+  nav.main { display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--bg); border-bottom: 1px solid var(--platinum);
+    flex-direction: column; padding: 16px 24px; align-items: flex-start; }
+  nav.main.open { display: flex; }
+}
+
+/* Hero */
+#hero { padding: 96px 0 72px; }
+#hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; max-width: 20ch; }
+#hero h1 .accent { color: var(--accent); }
+#hero .tagline { margin-top: 20px; font-size: 1.15rem; color: var(--mid); max-width: 60ch; }
+#hero .actions { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 600;
+  min-height: 44px; }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.secondary { border: 1px solid var(--btn-border); color: var(--ink); }
+.btn:hover { text-decoration: none; opacity: .92; }
+
+/* Facts strip */
+#facts { padding: 0 0 8px; }
+#facts .row { display: flex; gap: 0; flex-wrap: wrap; border-top: 1px solid var(--platinum);
+  border-bottom: 1px solid var(--platinum); }
+#facts .fact { flex: 1 1 240px; padding: 18px 20px; font-size: 14.5px; color: var(--mid);
+  border-left: 1px solid var(--platinum); }
+#facts .fact:first-child { border-left: none; }
+#facts .fact b { color: var(--ink); display: block; font-size: 15px; }
+
+/* Card grids (problems, features/services) */
+.cards { display: grid; gap: 16px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.cards.c2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .cards.c3, .cards.c4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards.c3, .cards.c4, .cards.c2 { grid-template-columns: 1fr; } }
+.card { background: var(--card, #fff); border: 1px solid var(--platinum); border-radius: 8px;
+  padding: 24px; }
+.card .icon { width: 34px; height: 34px; color: var(--accent); margin-bottom: 14px; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.card p { font-size: 15px; color: var(--mid); }
+.card a.more { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; }
+
+/* Steps (engagement model) */
+#how { background: var(--wash); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+.step { border: 1px solid var(--platinum); background: var(--card, #fff); border-radius: 8px;
+  padding: 24px; }
+.step .n { font-family: "Sono", monospace; font-size: 13px; color: var(--gold-ink);
+  display: block; margin-bottom: 10px; }
+.step h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.step p { font-size: 14.5px; color: var(--mid); }
+
+/* FAQ */
+#faq details { border: 1px solid var(--platinum); border-radius: 8px; background: var(--card, #fff);
+  margin-bottom: 10px; }
+#faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: "+"; font-family: "Sono", monospace; color: var(--accent); }
+#faq details[open] summary::after { content: "–"; }
+#faq .a { padding: 0 20px 18px; color: var(--mid); font-size: 15.5px; max-width: 70ch; }
+
+/* CTA + footer — the dark presentation lane: ink ground, gold accent (KB–18) */
+#cta { background: var(--ink); color: var(--bg); }
+#cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; }
+#cta p { margin-top: 14px; color: var(--platinum); max-width: 60ch; }
+#cta .btn.primary { background: var(--gold); color: var(--on-gold); margin-top: 28px; }
+footer.site { background: var(--ink); color: var(--platinum); border-top: 1px solid var(--gold); }
+footer.site .wrap { padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 24px;
+  justify-content: space-between; font-size: 14px; }
+footer.site a { color: var(--platinum); }
+footer.site .fam { display: flex; gap: 16px; flex-wrap: wrap; }
+footer.site .tag { font-family: "Source Serif 4", Georgia, serif; color: var(--bg); }
+
+/* Reveal-on-scroll (transform/opacity only; disabled under reduced motion) */
+.reveal { opacity: 0; transform: translateY(14px);
+  transition: opacity .5s ease-out, transform .5s ease-out; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Marion Sydney Enterprises LLC","department":{"@type":"Organization","name":"MSE:Life"},"slogan":"Building Capacity. Sustaining Mission.","email":"michael.matthias@mselife.com","address":{"@type":"PostalAddress","streetAddress":"2038 State Street, Unit #4","addressLocality":"Hamden","addressRegion":"CT","postalCode":"06517","addressCountry":"US"},"areaServed":["New England","Caribbean"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <span class="brand">MSE<b>:Life</b></span>
+    <button id="navtoggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main" id="nav" aria-label="Primary">
+      <a href="#features">Services</a>
+      <a href="#how">How we engage</a>
+      <a href="https://marionsydneyenterprises.com/">Marion Sydney Enterprises</a>
+      <a class="cta" href="mailto:michael.matthias@mselife.com">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section id="hero">
+  <div class="wrap">
+    <div class="kicker">Life-Science & Public-Health Advisory</div>
+    <h1>Where scientific credibility <span class="accent">is not optional</span></h1>
+    <p class="tagline">Scientific advisory drawing on decades of research experience and a global collaborator network — for organizations where scientific credibility is not optional.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:michael.matthias@mselife.com">Start a conversation</a>
+      <a class="btn secondary" href="#features">See services</a>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="wrap">
+    <div class="row">
+      <div class="fact"><b>Hamden, Connecticut</b> Serving New England &amp; the Caribbean</div>
+      <div class="fact"><b>Four functions, one engagement</b> Strategy · Data · Digital · Life-science</div>
+      <div class="fact"><b>Remote-first</b> Field-deployable tooling for low-connectivity sites</div>
+    </div>
+  </div>
+</section>
+
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="stitle reveal">Services</h2>
+      <p class="sdesc reveal">Grounded in decades of applied-science experience.</p>
+      <div class="cards c2">
+        <div class="card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18C6 8 14 5 20 5c0 8-4 14-12 14-1.5 0-2-.5-2-1z"/><path d="M6 18c2-5 6-8 10-9"/></svg><h3>Scientific & biomedical advisory</h3><p>Advisory grounded in decades of research experience and a global collaborator network.</p></div>
+        <div class="card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg><h3>Public-health program design</h3><p>Programs designed with scientific rigor and delivered with operational realism.</p></div>
+        <div class="card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h3>Research grant development</h3><p>Competitive research funding — from opportunity identification through submission and administration.</p></div>
+        <div class="card reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg><h3>Scientific evaluation & analytics</h3><p>Evaluation and analysis where the science has to stand up to review.</p></div>
+      </div>
+    </div>
+  </section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="stitle reveal">How we engage</h2>
+    <p class="sdesc reveal">Services follow the client journey from diagnosis to durable capacity.</p>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Assess</h3><p>A focused diagnostic — concrete risks, capacity gaps, and fundable opportunities before any larger commitment.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Plan</h3><p>Strategy, scope, and sequencing agreed on the record — one engagement plan across every function involved.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Implement</h3><p>Delivery alongside the client, phase by phase — systems, submissions, and capability that land in your hands.</p></div>
+      <div class="step reveal"><span class="n">04</span><h3>Sustain</h3><p>Durable internal capacity, documentation, and on-demand support — so the work outlives the engagement.</p></div>
+    </div>
+    
+  </div>
+</section>
+
+
+<section id="cta">
+  <div class="wrap">
+    <h2 class="reveal">Ready to build capacity that outlives the engagement?</h2>
+    <p class="reveal">Start with a conversation — the standard entry point is a focused, fixed-scope needs assessment.</p>
+    <a class="btn primary" href="mailto:michael.matthias@mselife.com">Email michael.matthias@mselife.com</a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="tag">Building Capacity. Sustaining Mission.</div>
+      <div>Marion Sydney Enterprises LLC · 2038 State Street, Unit #4, Hamden, CT 06517</div>
+      <div>© 2026 Marion Sydney Enterprises LLC · <a href="privacy.html">Privacy &amp; imprint</a></div>
+    </div>
+    <nav class="fam" aria-label="MSE family of sites">
+      <a href="https://marionsydneyenterprises.com/">Marion Sydney Enterprises</a>
+      <a href="https://msecore.com/">MSE:Core</a>
+      <a href="https://msedata.com/">MSE:Data</a>
+      <a href="https://msedigital.studio/">MSE:Digital</a>
+      <span aria-current="page">MSE:Life</span>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.getElementById('navtoggle'), n = document.getElementById('nav');
+    t.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      t.setAttribute('aria-expanded', open);
+    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>

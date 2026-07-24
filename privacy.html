@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy & imprint — MSE:Life</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family:'Source Serif 4'; font-weight:400; font-display:swap; src:url('fonts/source-serif-4-regular.woff2') format('woff2'); }
+@font-face { font-family:'Source Serif 4'; font-weight:600; font-display:swap; src:url('fonts/source-serif-4-600.woff2') format('woff2'); }
+@font-face { font-family:'Source Serif 4'; font-weight:700; font-display:swap; src:url('fonts/source-serif-4-700.woff2') format('woff2'); }
+@font-face { font-family:'Sono'; font-weight:200 800; font-display:swap; src:url('fonts/sono-regular-variable.woff2') format('woff2-variations'); }
+
+:root {
+  --bg:#F6F7F2; --ink:#40505F; --mid:#2D5F73; --accent:#5A2E8A;
+  --gold:#BE9B3A; --silver:#BFC1BD; --platinum:#E8E6E1;
+  --wash: color-mix(in srgb, #E8E6E1 38%, #F6F7F2);
+  --card: color-mix(in srgb, #ffffff 62%, #F6F7F2);
+  /* 45/55 gold/ink mix: keeps the small step numerals ≥4.5:1 on card in every scheme
+     (audit 2026-07-23 — the 55/45 mix failed WCAG AA on Sustainable Mission at 4.23). */
+  --gold-ink: color-mix(in srgb, #BE9B3A 45%, #40505F);
+  /* Near-black text for the gold CTA button: scheme inks vary in lightness and
+     Sustainable Mission's ink on its gold hit 3.14:1 (audit fail). */
+  --on-gold: color-mix(in srgb, #40505F 45%, #000);
+  /* Component-boundary border ≥3:1 vs bg (WCAG 1.4.11; Review Bench pilot precedent —
+     raw scheme silver measured 1.47–1.68:1 across the five schemes). */
+  --btn-border: color-mix(in srgb, #BFC1BD 35%, #40505F);
+}
+/* MSE five-site chassis — shared stylesheet.
+   Structure adapted from nexusai-1.0.0 (MIT, Bestwpware via ThemeWagon; KB–38).
+   Restyled to the KB–18 brand contract: Approved Scheme tokens per site
+   (injected as :root vars by build-sites.mjs), Source Serif 4 display over the
+   Peridot fallback stack, Sono for small technical text, one accent per screen,
+   1px borders, 8px radius/rhythm, no gradients, no neon.
+   FA webfonts stripped (KB–38 rule): icons are inline SVG. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; line-height: 1.15; }
+.mono { font-family: "Sono", SFMono-Regular, Consolas, Menlo, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0; }
+.kicker { font-family: "Sono", monospace; font-size: 13px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.stitle { font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; margin-bottom: 12px; }
+.sdesc { color: var(--mid); max-width: 62ch; margin-bottom: 40px; }
+
+/* Skip link (visually hidden until focused) */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent);
+  color: var(--bg); padding: 12px 20px; border-radius: 0 0 8px 0; font-weight: 600; }
+.skip:focus { left: 0; }
+
+/* Header / nav */
+header.site {
+  position: sticky; top: 0; z-index: 50; background: var(--bg);
+  border-bottom: 1px solid var(--platinum);
+}
+header.site .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.15rem;
+  color: var(--ink); }
+.brand b { color: var(--accent); }
+nav.main { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+nav.main a { color: var(--ink); font-size: 15px; }
+nav.main a.cta { background: var(--accent); color: var(--bg); padding: 9px 18px;
+  border-radius: 8px; font-weight: 600; }
+nav.main a.cta:hover { text-decoration: none; opacity: .92; }
+#navtoggle { display: none; margin-left: auto; background: none; border: 1px solid var(--platinum);
+  border-radius: 8px; padding: 8px 10px; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+@media (max-width: 780px) {
+  #navtoggle { display: block; }
+  nav.main { display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--bg); border-bottom: 1px solid var(--platinum);
+    flex-direction: column; padding: 16px 24px; align-items: flex-start; }
+  nav.main.open { display: flex; }
+}
+
+/* Hero */
+#hero { padding: 96px 0 72px; }
+#hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; max-width: 20ch; }
+#hero h1 .accent { color: var(--accent); }
+#hero .tagline { margin-top: 20px; font-size: 1.15rem; color: var(--mid); max-width: 60ch; }
+#hero .actions { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 600;
+  min-height: 44px; }
+.btn.primary { background: var(--accent); color: var(--bg); }
+.btn.secondary { border: 1px solid var(--btn-border); color: var(--ink); }
+.btn:hover { text-decoration: none; opacity: .92; }
+
+/* Facts strip */
+#facts { padding: 0 0 8px; }
+#facts .row { display: flex; gap: 0; flex-wrap: wrap; border-top: 1px solid var(--platinum);
+  border-bottom: 1px solid var(--platinum); }
+#facts .fact { flex: 1 1 240px; padding: 18px 20px; font-size: 14.5px; color: var(--mid);
+  border-left: 1px solid var(--platinum); }
+#facts .fact:first-child { border-left: none; }
+#facts .fact b { color: var(--ink); display: block; font-size: 15px; }
+
+/* Card grids (problems, features/services) */
+.cards { display: grid; gap: 16px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.cards.c2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .cards.c3, .cards.c4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards.c3, .cards.c4, .cards.c2 { grid-template-columns: 1fr; } }
+.card { background: var(--card, #fff); border: 1px solid var(--platinum); border-radius: 8px;
+  padding: 24px; }
+.card .icon { width: 34px; height: 34px; color: var(--accent); margin-bottom: 14px; }
+.card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+.card p { font-size: 15px; color: var(--mid); }
+.card a.more { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; }
+
+/* Steps (engagement model) */
+#how { background: var(--wash); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+.step { border: 1px solid var(--platinum); background: var(--card, #fff); border-radius: 8px;
+  padding: 24px; }
+.step .n { font-family: "Sono", monospace; font-size: 13px; color: var(--gold-ink);
+  display: block; margin-bottom: 10px; }
+.step h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.step p { font-size: 14.5px; color: var(--mid); }
+
+/* FAQ */
+#faq details { border: 1px solid var(--platinum); border-radius: 8px; background: var(--card, #fff);
+  margin-bottom: 10px; }
+#faq summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary::after { content: "+"; font-family: "Sono", monospace; color: var(--accent); }
+#faq details[open] summary::after { content: "–"; }
+#faq .a { padding: 0 20px 18px; color: var(--mid); font-size: 15.5px; max-width: 70ch; }
+
+/* CTA + footer — the dark presentation lane: ink ground, gold accent (KB–18) */
+#cta { background: var(--ink); color: var(--bg); }
+#cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; }
+#cta p { margin-top: 14px; color: var(--platinum); max-width: 60ch; }
+#cta .btn.primary { background: var(--gold); color: var(--on-gold); margin-top: 28px; }
+footer.site { background: var(--ink); color: var(--platinum); border-top: 1px solid var(--gold); }
+footer.site .wrap { padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 24px;
+  justify-content: space-between; font-size: 14px; }
+footer.site a { color: var(--platinum); }
+footer.site .fam { display: flex; gap: 16px; flex-wrap: wrap; }
+footer.site .tag { font-family: "Source Serif 4", Georgia, serif; color: var(--bg); }
+
+/* Reveal-on-scroll (transform/opacity only; disabled under reduced motion) */
+.reveal { opacity: 0; transform: translateY(14px);
+  transition: opacity .5s ease-out, transform .5s ease-out; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <span class="brand">MSE<b>:Life</b></span>
+    <nav class="main" aria-label="Primary" style="display:flex"><a href="index.html">Home</a></nav>
+  </div>
+</header>
+<main id="main">
+<section>
+  <div class="wrap" style="max-width:760px">
+    <h1 class="stitle">Privacy & imprint</h1>
+    
+    <p class="sdesc">This page covers the MSE:Life website at mselife.com.</p>
+    <h2 style="font-size:1.2rem;margin:24px 0 8px">Site operator</h2>
+    <p class="sdesc">Marion Sydney Enterprises LLC<br>2038 State Street, Unit #4, Hamden, CT 06517<br>
+    <a href="mailto:michael.matthias@mselife.com">michael.matthias@mselife.com</a></p>
+    <h2 style="font-size:1.2rem;margin:24px 0 8px">Data &amp; privacy</h2>
+    <p class="sdesc">This website is a static site. It sets no cookies, runs no analytics or
+    tracking, embeds no third-party content, and collects no personal data. The only way to
+    contact us from this site is the email link above, which opens your own mail application;
+    anything you send by email is handled as ordinary business correspondence.</p>
+    <p class="sdesc">Server logs, if any, are those of the hosting provider and are not used
+    by MSE for profiling.</p>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="tag">Building Capacity. Sustaining Mission.</div>
+      <div>Marion Sydney Enterprises LLC · 2038 State Street, Unit #4, Hamden, CT 06517</div>
+      <div>© 2026 Marion Sydney Enterprises LLC</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
